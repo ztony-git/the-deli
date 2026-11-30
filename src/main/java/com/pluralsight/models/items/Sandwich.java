@@ -60,6 +60,14 @@ public class Sandwich extends Item {
     @Override
     public BigDecimal getPrice() {
         BigDecimal price = BigDecimal.ZERO;
+
+        switch (size) {
+            case 4 -> price = new BigDecimal("5.50");
+            case 8 -> price = new BigDecimal("7.00");
+            case 12 -> price = new BigDecimal("8.50");
+            default -> price = new BigDecimal("5.50");
+        }
+
         for (Topping topping : toppings) {
             price = price.add(topping.getPrice(size));
         }

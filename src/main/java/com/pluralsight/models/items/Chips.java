@@ -9,6 +9,6 @@ public class Chips extends Item {
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        return new BigDecimal("1.50");
     }
 }
