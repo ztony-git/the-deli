@@ -9,6 +9,14 @@ public class Cheese extends PremiumTopping {
 
     @Override
     public BigDecimal getPrice(int size) {
-        return null;
+        BigDecimal multiplier = BigDecimal.valueOf(size).divide(new BigDecimal("4.00"));
+
+        BigDecimal price = new BigDecimal("0.75").multiply(multiplier);
+
+        if (isExtra()) {
+            price = price.add(new BigDecimal("0.30").multiply(multiplier));
+        }
+
+        return price;
     }
 }
