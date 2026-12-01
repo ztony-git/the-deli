@@ -21,7 +21,7 @@ public class UserInterface {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        String in = "";
+        String in;
 
         do {
             displayHomeMenu();
@@ -44,7 +44,7 @@ public class UserInterface {
     }
 
     public static void displayOrdersMenu(Scanner scanner) {
-        String in = "";
+        String in;
 
         do {
             System.out.println("1) Add Sandwich\n" +
@@ -76,7 +76,7 @@ public class UserInterface {
 
         List<Topping> toppings = new ArrayList<>();
 
-        String input = "";
+        String input;
         do {
             System.out.println("Select your meat(s), empty line to go next: ");
             input = scanner.nextLine();
@@ -132,7 +132,7 @@ public class UserInterface {
     }
 
     public static void addDrink(Scanner scanner) {
-        String type = "";
+        String type;
 
         do {
             System.out.println("Select your drink(s), empty line to go next: ");
@@ -149,7 +149,7 @@ public class UserInterface {
     }
 
     public static void addChips(Scanner scanner) {
-        String type = "";
+        String type;
 
         do {
             System.out.println("Select your chips, empty line to go next: ");
@@ -171,7 +171,7 @@ public class UserInterface {
         System.out.println(order.getDetails());
         System.out.println(order.getTotal());
 
-        String input = "";
+        String input;
         do {
 
             System.out.println("1) Confirm\n" +
