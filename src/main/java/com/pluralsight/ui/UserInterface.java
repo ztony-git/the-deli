@@ -10,6 +10,7 @@ import com.pluralsight.models.toppings.Sauce;
 import com.pluralsight.models.toppings.Topping;
 import com.pluralsight.models.toppings.premium.Cheese;
 import com.pluralsight.models.toppings.premium.Meat;
+import com.pluralsight.services.ReceiptUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -177,7 +178,10 @@ public class UserInterface {
                     "0) Cancel");
             input = scanner.nextLine();
             switch (input) {
-                case "1" -> System.out.println("Order Confirmed!"); // TODO: create receipt
+                case "1" -> {
+                    System.out.println("Order Confirmed!");
+                    ReceiptUtil.saveReceipt(order);
+                }
                 case "0" -> {
                     System.out.println("Order Cancelled!");
                     return;
