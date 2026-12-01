@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.models.items.Chips;
 import com.pluralsight.models.items.Drink;
 import com.pluralsight.models.items.Sandwich;
 import com.pluralsight.models.orders.Order;
@@ -54,6 +55,7 @@ public class UserInterface {
             switch (in) {
                 case "1" -> addSandwich(scanner);
                 case "2" -> addDrink(scanner);
+                case "3" -> addChips(scanner);
             }
         } while (!in.equalsIgnoreCase("0"));
     }
@@ -117,6 +119,17 @@ public class UserInterface {
             System.out.println("Select your size (small, medium, large): ");
             String size = scanner.nextLine();
             order.addItem(new Drink(type, size));
+        } while (!type.isEmpty());
+    }
+
+    public static void addChips(Scanner scanner) {
+        String type = "";
+
+        do {
+            System.out.println("Select your chips, empty line to go next: ");
+            type = scanner.nextLine();
+
+            order.addItem(new Chips(type));
         } while (!type.isEmpty());
     }
 }
