@@ -51,7 +51,7 @@ public class UserInterface {
             in = scanner.nextLine();
 
             switch (in) {
-                case "1" -> {}
+                case "1" -> addSandwich(scanner);
             }
         } while (!in.equalsIgnoreCase("0"));
     }
@@ -104,4 +104,6 @@ public class UserInterface {
 
         order.addItem(new Sandwich(bread, size, isToasted, toppings));
     }
+
+
 }
