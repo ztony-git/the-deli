@@ -168,8 +168,7 @@ public class UserInterface {
             System.out.println("There is no order!");
             return;
         }
-        System.out.println(order.getDetails());
-        System.out.println(order.getTotal());
+        System.out.print(order.getDetails());
 
         String input;
         do {

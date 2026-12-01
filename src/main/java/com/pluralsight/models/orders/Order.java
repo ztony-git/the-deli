@@ -29,7 +29,7 @@ public class Order {
     public String getDetails() {
         StringBuilder sb = new StringBuilder();
         for (Item item : this.items) {
-            sb.append(item.toString()).append("\n");
+            sb.append(item.toString());
         }
 
         return sb.toString();
