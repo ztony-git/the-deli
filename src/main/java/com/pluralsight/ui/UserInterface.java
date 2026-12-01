@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 
 import com.pluralsight.models.items.Chips;
 import com.pluralsight.models.items.Drink;
+import com.pluralsight.models.items.Item;
 import com.pluralsight.models.items.Sandwich;
 import com.pluralsight.models.orders.Order;
 import com.pluralsight.models.toppings.RegularTopping;
@@ -56,6 +57,8 @@ public class UserInterface {
                 case "1" -> addSandwich(scanner);
                 case "2" -> addDrink(scanner);
                 case "3" -> addChips(scanner);
+                case "4" -> checkout(scanner);
+                default -> System.out.println("Invalid input");
             }
         } while (!in.equalsIgnoreCase("0"));
     }
@@ -76,6 +79,11 @@ public class UserInterface {
         do {
             System.out.println("Select your meat(s), empty line to go next: ");
             input = scanner.nextLine();
+
+            if (input.isEmpty()) {
+                break;
+            }
+
             System.out.println("Extra meat? (yes/no): ");
 
             toppings.add(new Meat(input, scanner.nextLine().equalsIgnoreCase("Yes")));
@@ -84,6 +92,11 @@ public class UserInterface {
         do {
             System.out.println("Select your cheese(s), empty line to go next: ");
             input = scanner.nextLine();
+
+            if (input.isEmpty()) {
+                break;
+            }
+
             System.out.println("Extra cheese? (yes/no): ");
 
             toppings.add(new Cheese(input, scanner.nextLine().equalsIgnoreCase("Yes")));
@@ -93,12 +106,20 @@ public class UserInterface {
             System.out.println("Select your topping(s), empty line to go next: ");
             input = scanner.nextLine();
 
+            if (input.isEmpty()) {
+                break;
+            }
+
             toppings.add(new RegularTopping(input));
         } while (!input.isEmpty());
 
         do {
             System.out.println("Select your sauce(s), empty line to go next: ");
             input = scanner.nextLine();
+
+            if (input.isEmpty()) {
+                break;
+            }
 
             toppings.add(new Sauce(input));
         } while (!input.isEmpty());
@@ -116,6 +137,10 @@ public class UserInterface {
             System.out.println("Select your drink(s), empty line to go next: ");
             type = scanner.nextLine();
 
+            if (type.isEmpty()) {
+                break;
+            }
+
             System.out.println("Select your size (small, medium, large): ");
             String size = scanner.nextLine();
             order.addItem(new Drink(type, size));
@@ -129,7 +154,36 @@ public class UserInterface {
             System.out.println("Select your chips, empty line to go next: ");
             type = scanner.nextLine();
 
+            if (type.isEmpty()) {
+                break;
+            }
+
             order.addItem(new Chips(type));
         } while (!type.isEmpty());
+    }
+
+    public static void checkout(Scanner scanner) {
+        if (order.isEmpty()) {
+            System.out.println("There is no order!");
+            return;
+        }
+        System.out.println(order.getDetails());
+        System.out.println(order.getTotal());
+
+        String input = "";
+        do {
+
+            System.out.println("1) Confirm\n" +
+                    "0) Cancel");
+            input = scanner.nextLine();
+            switch (input) {
+                case "1" -> System.out.println("Order Confirmed!"); // TODO: create receipt
+                case "0" -> {
+                    System.out.println("Order Cancelled!");
+                    return;
+                }
+                default -> System.out.println("Invalid input");
+            }
+        } while (!input.equalsIgnoreCase("0"));
     }
 }
