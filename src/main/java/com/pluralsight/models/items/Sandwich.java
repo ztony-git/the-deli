@@ -5,9 +5,11 @@ import com.pluralsight.models.toppings.Sauce;
 import com.pluralsight.models.toppings.Topping;
 import com.pluralsight.models.toppings.premium.Cheese;
 import com.pluralsight.models.toppings.premium.Meat;
+import com.pluralsight.models.toppings.premium.PremiumTopping;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Sandwich extends Item {
@@ -81,40 +83,57 @@ public class Sandwich extends Item {
 
     @Override
     public String toString() {
+//        StringBuilder builder = new StringBuilder();
+//        builder.append("Sandwich [");
+//        builder.append("size=" + size + ", ");
+//        builder.append("isToasted=" + isToasted + ", ");
+//        builder.append("toppings=");
+//        StringBuilder meats = new StringBuilder();
+//        meats.append("Meat [");
+//        StringBuilder cheeses = new StringBuilder();
+//        cheeses.append("Cheese [");
+//        StringBuilder sauces = new StringBuilder();
+//        sauces.append("Sauce [");
+//        StringBuilder regularToppings = new StringBuilder();
+//        regularToppings.append("RegularTopping [");
+//
+//        toppings.stream().forEach(topping -> {
+//           if(topping instanceof Meat) {
+//               meats.append("type=" + topping.getType() + ", ");
+//               meats.append("extra=" + ((Meat) topping).isExtra() + ", ");
+//           } else if (topping instanceof Cheese) {
+//               cheeses.append("type=" + topping.getType() + ", ");
+//               cheeses.append("extra=" + ((Cheese) topping).isExtra() + ", ");
+//           } else if (topping instanceof Sauce) {
+//               sauces.append("type=" + topping.getType() + ", ");
+//           } else if (topping instanceof RegularTopping) {
+//               regularToppings.append("type=" + topping.getType() + ", ");
+//           }
+//        });
+//
+//        builder.append(meats.substring(0, meats.lastIndexOf(",")) + "]");
+//        builder.append(cheeses.substring(0, cheeses.lastIndexOf(",")) + "]");
+//        builder.append(sauces.substring(0, sauces.lastIndexOf(",")) + "]");
+//        builder.append(regularToppings.substring(0, regularToppings.lastIndexOf(",")) + "]");
+//
+//        builder.append("]");
         StringBuilder builder = new StringBuilder();
-        builder.append("Sandwich [");
-        builder.append("size=" + size + ", ");
-        builder.append("isToasted=" + isToasted + ", ");
-        builder.append("toppings=");
-        StringBuilder meats = new StringBuilder();
-        meats.append("Meat [");
-        StringBuilder cheeses = new StringBuilder();
-        cheeses.append("Cheese [");
-        StringBuilder sauces = new StringBuilder();
-        sauces.append("Sauce [");
+        builder.append(String.format("$%-5.2f | %s\" %s%s Sandwich%n", getPrice(), size, isToasted ? "Toasted " : "", getType()));
         StringBuilder regularToppings = new StringBuilder();
-        regularToppings.append("RegularTopping [");
+        regularToppings.append("\tRegular Toppings: ");
+        StringBuilder premiumToppings = new StringBuilder();
+        premiumToppings.append("\tPremium Toppings: \n");
 
-        toppings.stream().forEach(topping -> {
-           if(topping instanceof Meat) {
-               meats.append("type=" + topping.getType() + ", ");
-               meats.append("extra=" + ((Meat) topping).isExtra() + ", ");
-           } else if (topping instanceof Cheese) {
-               cheeses.append("type=" + topping.getType() + ", ");
-               cheeses.append("extra=" + ((Cheese) topping).isExtra() + ", ");
-           } else if (topping instanceof Sauce) {
-               sauces.append("type=" + topping.getType() + ", ");
-           } else if (topping instanceof RegularTopping) {
-               regularToppings.append("type=" + topping.getType() + ", ");
-           }
+        toppings.forEach(topping -> {
+            if  (topping instanceof RegularTopping) {
+                regularToppings.append(topping + ", ");
+            } else if (topping instanceof PremiumTopping) {
+                premiumToppings.append("\t" + ((PremiumTopping) topping).toString(size));
+            }
         });
 
-        builder.append(meats.substring(0, meats.lastIndexOf(",")) + "]");
-        builder.append(cheeses.substring(0, cheeses.lastIndexOf(",")) + "]");
-        builder.append(sauces.substring(0, sauces.lastIndexOf(",")) + "]");
-        builder.append(regularToppings.substring(0, regularToppings.lastIndexOf(",")) + "]");
-
-        builder.append("]");
+        builder.append(regularToppings, 0, regularToppings.lastIndexOf(",")).append("\n");
+        builder.append(premiumToppings);
 
         return builder.toString();
     }

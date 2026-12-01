@@ -18,4 +18,9 @@ public abstract class Topping {
     }
 
     public abstract BigDecimal getPrice(int size);
+
+    @Override
+    public String toString() {
+        return type;
+    }
 }

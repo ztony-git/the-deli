@@ -22,9 +22,6 @@ public class Drink extends Item {
 
     @Override
     public String toString() {
-        return "Drink{" +
-                "type='" + super.getType() + '\'' +
-                "size='" + size + '\'' +
-                "} ";
+        return String.format("$%-5.2f | %s %s%n", getPrice(), size, getType());
     }
 }

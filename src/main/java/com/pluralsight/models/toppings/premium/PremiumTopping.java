@@ -24,4 +24,9 @@ public class PremiumTopping extends Topping {
     public BigDecimal getPrice(int size) {
         return null;
     }
+
+    public String toString(int size) {
+        System.out.println(isExtra());
+        return String.format("$%-5.2f | %s%s%n", getPrice(size), isExtra() ? "Extra " : "", getType());
+    }
 }

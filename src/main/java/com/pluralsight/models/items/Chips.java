@@ -1,6 +1,7 @@
 package com.pluralsight.models.items;
 
 import java.math.BigDecimal;
+import java.util.Locale;
 
 public class Chips extends Item {
     public Chips(String type) {
@@ -14,8 +15,6 @@ public class Chips extends Item {
 
     @Override
     public String toString() {
-        return "Chips{" +
-                "type='" + super.getType() + '\'' +
-                "} ";
+        return String.format("$%-5.2f | Bag of %s%n", getPrice(), getType());
     }
 }
