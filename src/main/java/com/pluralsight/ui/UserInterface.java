@@ -111,7 +111,7 @@ public class UserInterface {
         String type = "";
 
         do {
-            System.out.println("Select your sauce(s), empty line to go next: ");
+            System.out.println("Select your drink(s), empty line to go next: ");
             type = scanner.nextLine();
 
             System.out.println("Select your size (small, medium, large): ");
@@ -119,6 +119,4 @@ public class UserInterface {
             order.addItem(new Drink(type, size));
         } while (!type.isEmpty());
     }
-
-
 }
