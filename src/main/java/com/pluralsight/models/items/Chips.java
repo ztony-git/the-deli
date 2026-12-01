@@ -11,4 +11,11 @@ public class Chips extends Item {
     public BigDecimal getPrice() {
         return new BigDecimal("1.50");
     }
+
+    @Override
+    public String toString() {
+        return "Chips{" +
+                "type='" + super.getType() + '\'' +
+                "} ";
+    }
 }

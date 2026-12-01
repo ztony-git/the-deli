@@ -9,5 +9,11 @@ public abstract class Item {
         this.type = type;
     }
 
+    public String getType() {
+        return type;
+    }
+
     public abstract BigDecimal getPrice();
+
+//    public abstract String toString();
 }

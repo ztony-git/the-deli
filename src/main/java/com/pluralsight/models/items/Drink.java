@@ -19,4 +19,12 @@ public class Drink extends Item {
             default -> new BigDecimal("2.00");
         };
     }
+
+    @Override
+    public String toString() {
+        return "Drink{" +
+                "type='" + super.getType() + '\'' +
+                "size='" + size + '\'' +
+                "} ";
+    }
 }
