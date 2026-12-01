@@ -1,0 +1,107 @@
+package com.pluralsight.ui;
+
+import com.pluralsight.models.items.Sandwich;
+import com.pluralsight.models.orders.Order;
+import com.pluralsight.models.toppings.RegularTopping;
+import com.pluralsight.models.toppings.Sauce;
+import com.pluralsight.models.toppings.Topping;
+import com.pluralsight.models.toppings.premium.Cheese;
+import com.pluralsight.models.toppings.premium.Meat;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class UserInterface {
+    public static final Order order = new Order();
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String in = "";
+
+        do {
+            displayHomeMenu();
+            in = scanner.nextLine();
+
+            switch (in) {
+                case "1" -> displayOrdersMenu(scanner);
+                case "0" -> {
+                    scanner.close();
+                    return;
+                }
+                default -> System.out.println("Invalid input");
+            }
+        } while(!in.equalsIgnoreCase("0"));
+    }
+
+    public static void displayHomeMenu() {
+        System.out.println("1) New Order\n" +
+                "0) Exit");
+    }
+
+    public static void displayOrdersMenu(Scanner scanner) {
+        String in = "";
+
+        do {
+            System.out.println("1) Add Sandwich\n" +
+                    "2) Add Drink\n" +
+                    "3) Add Chips\n" +
+                    "4) Checkout\n" +
+                    "0) Cancel Order");
+            in = scanner.nextLine();
+
+            switch (in) {
+                case "1" -> {}
+            }
+        } while (!in.equalsIgnoreCase("0"));
+    }
+
+    // TODO: Users can only select available options
+    public static void addSandwich(Scanner scanner) {
+        System.out.println("Select your bread: ");
+        String bread = scanner.nextLine();
+
+
+        System.out.println("Select your size (4/8/12): ");
+        int size = scanner.nextInt();
+        scanner.nextLine();
+
+        List<Topping> toppings = new ArrayList<>();
+
+        String input = "";
+        do {
+            System.out.println("Select your meat(s), empty line to go next: ");
+            input = scanner.nextLine();
+            System.out.println("Extra meat? (yes/no): ");
+
+            toppings.add(new Meat(input, scanner.nextLine().equalsIgnoreCase("Yes")));
+        } while (!input.isEmpty());
+
+        do {
+            System.out.println("Select your cheese(s), empty line to go next: ");
+            input = scanner.nextLine();
+            System.out.println("Extra cheese? (yes/no): ");
+
+            toppings.add(new Cheese(input, scanner.nextLine().equalsIgnoreCase("Yes")));
+        } while (!input.isEmpty());
+
+        do {
+            System.out.println("Select your topping(s), empty line to go next: ");
+            input = scanner.nextLine();
+
+            toppings.add(new RegularTopping(input));
+        } while (!input.isEmpty());
+
+        do {
+            System.out.println("Select your sauce(s), empty line to go next: ");
+            input = scanner.nextLine();
+
+            toppings.add(new Sauce(input));
+        } while (!input.isEmpty());
+
+        System.out.println("Would you like your sandwich toasted? (yes/no): ");
+        boolean isToasted = scanner.nextLine().equalsIgnoreCase("Yes");
+
+        order.addItem(new Sandwich(bread, size, isToasted, toppings));
+    }
+}
