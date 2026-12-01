@@ -1,6 +1,10 @@
 package com.pluralsight.models.items;
 
+import com.pluralsight.models.toppings.RegularTopping;
+import com.pluralsight.models.toppings.Sauce;
 import com.pluralsight.models.toppings.Topping;
+import com.pluralsight.models.toppings.premium.Cheese;
+import com.pluralsight.models.toppings.premium.Meat;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -73,5 +77,45 @@ public class Sandwich extends Item {
         }
 
         return price;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder builder = new StringBuilder();
+        builder.append("Sandwich [");
+        builder.append("size=" + size + ", ");
+        builder.append("isToasted=" + isToasted + ", ");
+        builder.append("toppings=");
+        StringBuilder meats = new StringBuilder();
+        meats.append("Meat [");
+        StringBuilder cheeses = new StringBuilder();
+        cheeses.append("Cheese [");
+        StringBuilder sauces = new StringBuilder();
+        sauces.append("Sauce [");
+        StringBuilder regularToppings = new StringBuilder();
+        regularToppings.append("RegularTopping [");
+
+        toppings.stream().forEach(topping -> {
+           if(topping instanceof Meat) {
+               meats.append("type=" + topping.getType() + ", ");
+               meats.append("extra=" + ((Meat) topping).isExtra() + ", ");
+           } else if (topping instanceof Cheese) {
+               cheeses.append("type=" + topping.getType() + ", ");
+               cheeses.append("extra=" + ((Cheese) topping).isExtra() + ", ");
+           } else if (topping instanceof Sauce) {
+               sauces.append("type=" + topping.getType() + ", ");
+           } else if (topping instanceof RegularTopping) {
+               regularToppings.append("type=" + topping.getType() + ", ");
+           }
+        });
+
+        builder.append(meats.substring(0, meats.lastIndexOf(",")) + "]");
+        builder.append(cheeses.substring(0, cheeses.lastIndexOf(",")) + "]");
+        builder.append(sauces.substring(0, sauces.lastIndexOf(",")) + "]");
+        builder.append(regularToppings.substring(0, regularToppings.lastIndexOf(",")) + "]");
+
+        builder.append("]");
+
+        return builder.toString();
     }
 }
