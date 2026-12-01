@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.models.items.Drink;
 import com.pluralsight.models.items.Sandwich;
 import com.pluralsight.models.orders.Order;
 import com.pluralsight.models.toppings.RegularTopping;
@@ -52,6 +53,7 @@ public class UserInterface {
 
             switch (in) {
                 case "1" -> addSandwich(scanner);
+                case "2" -> addDrink(scanner);
             }
         } while (!in.equalsIgnoreCase("0"));
     }
@@ -103,6 +105,19 @@ public class UserInterface {
         boolean isToasted = scanner.nextLine().equalsIgnoreCase("Yes");
 
         order.addItem(new Sandwich(bread, size, isToasted, toppings));
+    }
+
+    public static void addDrink(Scanner scanner) {
+        String type = "";
+
+        do {
+            System.out.println("Select your sauce(s), empty line to go next: ");
+            type = scanner.nextLine();
+
+            System.out.println("Select your size (small, medium, large): ");
+            String size = scanner.nextLine();
+            order.addItem(new Drink(type, size));
+        } while (!type.isEmpty());
     }
 
 
