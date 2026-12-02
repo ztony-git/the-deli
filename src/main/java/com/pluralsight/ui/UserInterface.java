@@ -218,7 +218,7 @@ public class UserInterface {
             System.out.println("There is no order!");
             return;
         }
-        System.out.print(order.getDetails());
+        System.out.print(ReceiptUtil.makeReceipt(order));
 
         String input;
         do {
