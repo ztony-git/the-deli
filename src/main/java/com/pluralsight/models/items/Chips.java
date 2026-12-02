@@ -3,7 +3,7 @@ package com.pluralsight.models.items;
 import java.math.BigDecimal;
 
 public class Chips extends Item {
-    private static String[] options = {"Classic", "BBQ", "Sour Cream", "Salt & Vinegar"};
+    private static final String[] options = {"Classic", "BBQ", "Sour Cream", "Salt & Vinegar"};
     public Chips(String type) {
         super(type);
     }
