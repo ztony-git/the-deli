@@ -185,9 +185,9 @@ public class UserInterface {
     public static void addDrink(Scanner scanner) {
         String type;
 
+        String[] drinkTypes = {"Cola", "Lemonade", "Iced Tea", "Water"};
         do {
-            System.out.println("Select your drink(s), empty line to go next: ");
-            type = scanner.nextLine();
+            type = listItems("Drink(s)", drinkTypes, true, scanner);
 
             if (type.isEmpty()) {
                 break;
@@ -202,9 +202,9 @@ public class UserInterface {
     public static void addChips(Scanner scanner) {
         String type;
 
+        String[] chipTypes = {"Classic", "BBQ", "Sour Cream", "Salt & Vinegar"};
         do {
-            System.out.println("Select your chips, empty line to go next: ");
-            type = scanner.nextLine();
+            type = listItems("Chips", chipTypes, true, scanner);
 
             if (type.isEmpty()) {
                 break;
