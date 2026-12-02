@@ -196,16 +196,14 @@ public class UserInterface {
         separator();
         String type;
 
-        String[] drinkTypes = {"Cola", "Lemonade", "Iced Tea", "Water"};
-        String[] sizeTypes = {"Small", "Medium", "Large"};
         do {
-            type = listItems("Drink(s)", drinkTypes, true, scanner);
+            type = listItems("Drink(s)", Drink.getDrinkOptions(), true, scanner);
 
             if (type.isEmpty()) {
                 break;
             }
 
-            String size = listItems("Size", sizeTypes, false, scanner);
+            String size = listItems("Size", Drink.getSizeOptions(), false, scanner);
             order.addItem(new Drink(type, size));
         } while (!type.isEmpty());
     }
@@ -246,22 +244,23 @@ public class UserInterface {
                 System.out.println("Invalid item or index");
             }
 
-            if (chosenItem instanceof Sandwich) {
-                // editSandwich
-            } else if (chosenItem instanceof Drink) {
-                // editDrink
-            } else if (chosenItem instanceof Chips) {
-                editChips(scanner, (Chips) chosenItem, index);
-            }
+            editItemMenu(scanner, chosenItem, index);
+//            if (chosenItem instanceof Sandwich) {
+//                // editSandwich
+//            } else if (chosenItem instanceof Drink) {
+//                editDrinkMenu(scanner, (Drink) chosenItem, index); ;
+//            } else if (chosenItem instanceof Chips) {
+//                editChips(scanner, (Chips) chosenItem, index);
+//            }
         } while (!in.equalsIgnoreCase(""));
     }
 
-    public static void editChips(Scanner scanner, Chips chips, int index) {
+    public static void editItemMenu(Scanner scanner, Item chosenItem, int index) {
         String in;
         do {
             separator();
             System.out.println("Selected Item: ");
-            System.out.println(chips);
+            System.out.println(chosenItem);
             System.out.println("""
                     1) Edit
                     2) Remove
@@ -270,15 +269,74 @@ public class UserInterface {
 
             switch (in) {
                 case "1" -> {
+                    if (chosenItem instanceof Sandwich) {
+                        // editSandwich
+                    } else if (chosenItem instanceof Drink) {
+                        editDrink(scanner, (Drink) chosenItem, index);
+                    } else if (chosenItem instanceof Chips) {
+                        editChips(scanner, (Chips) chosenItem, index);
+                    }
+                }
+                case "2" -> {
+                    order.removeItem(index);
+                    return;
+                }
+                case "0" -> {
+                    System.out.println("Cancelled edit for " + chosenItem);
+                    return;
+                }
+                default -> System.out.println("Invalid item or index");
+            }
+        } while (!in.equalsIgnoreCase("0"));
+    }
+
+    public static void editDrink(Scanner scanner, Drink drink, int index) {
+        String in;
+        do {
+            separator();
+            System.out.println("Choose option to edit for " + drink);
+            System.out.println("""
+                    1) Drink Type
+                    2) Size
+                    0) Cancel""");
+            in = scanner.nextLine();
+
+            switch (in) {
+                case "1" -> {
+                    String type = listItems("Drink(s)", Drink.getDrinkOptions(), false, scanner);
+                    drink.setType(type);
+                }
+                case "2" -> {
+                    String size = listItems("Size", Drink.getSizeOptions(), false, scanner);
+                    drink.setSize(size);
+                }
+                case "0" -> {
+                    System.out.println("Cancelled edit for " + drink);
+                    return;
+                }
+            }
+        } while (!in.equalsIgnoreCase("0"));
+    }
+
+    public static void editChips(Scanner scanner, Chips chips, int index) {
+        String in;
+        do {
+            separator();
+            System.out.println("Choose option to edit for " + chips);
+            System.out.println("""
+                    1) Chips Type
+                    0) Cancel""");
+            in = scanner.nextLine();
+
+            switch (in) {
+                case "1" -> {
                     String type = listItems("Chips", Chips.getOptions(), false, scanner);
                     chips.setType(type);
                 }
-                case "2" -> order.removeItem(index);
                 case "0" -> {
                     System.out.println("Cancelled edit for " + chips);
                     return;
                 }
-                default -> System.out.println("Invalid item or index");
             }
         } while (!in.equalsIgnoreCase("0"));
     }

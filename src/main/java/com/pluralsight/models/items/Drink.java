@@ -3,10 +3,28 @@ package com.pluralsight.models.items;
 import java.math.BigDecimal;
 
 public class Drink extends Item {
+    private static final String[] drinkOptions = {"Cola", "Lemonade", "Iced Tea", "Water"};
+    private static final String[] sizeOptions = {"Small", "Medium", "Large"};
     private String size;
 
     public Drink(String type, String size) {
         super(type);
+        this.size = size;
+    }
+
+    public static String[] getDrinkOptions() {
+        return drinkOptions;
+    }
+
+    public static String[] getSizeOptions() {
+        return sizeOptions;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
         this.size = size;
     }
 
