@@ -2,7 +2,6 @@ package com.pluralsight.models.items.sandwich;
 
 import com.pluralsight.models.toppings.RegularTopping;
 import com.pluralsight.models.toppings.Sauce;
-import com.pluralsight.models.toppings.Topping;
 import com.pluralsight.models.toppings.premium.Cheese;
 import com.pluralsight.models.toppings.premium.Meat;
 
