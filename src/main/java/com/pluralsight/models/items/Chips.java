@@ -15,6 +15,6 @@ public class Chips extends Item {
 
     @Override
     public String toString() {
-        return String.format("$%-5.2f | Bag of %s%n Chips", getPrice(), getType());
+        return String.format("$%-5.2f | Bag of %s Chips%n", getPrice(), getType());
     }
 }
