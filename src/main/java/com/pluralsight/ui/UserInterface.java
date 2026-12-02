@@ -20,7 +20,7 @@ import java.util.Scanner;
 public class UserInterface {
     public static final Order order = new Order();
 
-    public static void main(String[] args) {
+    public static void display() {
         Scanner scanner = new Scanner(System.in);
         String in;
 
