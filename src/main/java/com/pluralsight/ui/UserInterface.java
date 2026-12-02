@@ -2,8 +2,9 @@ package com.pluralsight.ui;
 
 import com.pluralsight.models.items.Chips;
 import com.pluralsight.models.items.Drink;
-import com.pluralsight.models.items.Item;
-import com.pluralsight.models.items.Sandwich;
+import com.pluralsight.models.items.sandwich.BLT;
+import com.pluralsight.models.items.sandwich.PhillyCheeseSteak;
+import com.pluralsight.models.items.sandwich.Sandwich;
 import com.pluralsight.models.orders.Order;
 import com.pluralsight.models.toppings.RegularTopping;
 import com.pluralsight.models.toppings.Sauce;
@@ -13,7 +14,6 @@ import com.pluralsight.models.toppings.premium.Meat;
 import com.pluralsight.services.ReceiptUtil;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -67,13 +67,15 @@ public class UserInterface {
 
         do {
             System.out.println("1) Add Custom Sandwich\n" +
-//                    "2) Add BLT\n" +
-//                    "3) Add Philly Cheese Steak\n" +
+                    "2) Add BLT\n" +
+                    "3) Add Philly Cheese Steak\n" +
                     "0) Cancel Order");
             in = scanner.nextLine();
 
             switch (in) {
-                case "1" -> addSandwich(scanner);
+                case "1" -> addCustomSandwich(scanner);
+                case "2" -> order.addItem(new BLT());
+                case "3" -> order.addItem(new PhillyCheeseSteak());
                 case "0" -> { return; }
                 default -> System.out.println("Invalid input");
             }
@@ -115,7 +117,7 @@ public class UserInterface {
         return in;
     }
 
-    public static void addSandwich(Scanner scanner) {
+    public static void addCustomSandwich(Scanner scanner) {
         String[] breadTypes = {"White", "Wheat", "Rye", "Wrap"};
         String bread = listItems("Bread", breadTypes, false, scanner);
         System.out.println("Selected Bread: " + bread);

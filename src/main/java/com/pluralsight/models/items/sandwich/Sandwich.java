@@ -1,15 +1,12 @@
-package com.pluralsight.models.items;
+package com.pluralsight.models.items.sandwich;
 
+import com.pluralsight.models.items.Item;
 import com.pluralsight.models.toppings.RegularTopping;
-import com.pluralsight.models.toppings.Sauce;
 import com.pluralsight.models.toppings.Topping;
-import com.pluralsight.models.toppings.premium.Cheese;
-import com.pluralsight.models.toppings.premium.Meat;
 import com.pluralsight.models.toppings.premium.PremiumTopping;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Sandwich extends Item {
