@@ -115,7 +115,6 @@ public class UserInterface {
         return in;
     }
 
-    // TODO: Users can only select available options
     public static void addSandwich(Scanner scanner) {
         String[] breadTypes = {"White", "Wheat", "Rye", "Wrap"};
         String bread = listItems("Bread", breadTypes, false, scanner);
