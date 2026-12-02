@@ -28,8 +28,8 @@ public class Order {
 
     public String getDetails() {
         StringBuilder sb = new StringBuilder();
-        for (Item item : this.items) {
-            sb.append(item.toString());
+        for (int i = 1; i <= items.size(); i++) {
+            sb.append(i).append(". ").append(items.get(i-1).toString());
         }
 
         return sb.toString();
