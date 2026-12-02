@@ -186,6 +186,7 @@ public class UserInterface {
         String type;
 
         String[] drinkTypes = {"Cola", "Lemonade", "Iced Tea", "Water"};
+        String[] sizeTypes = {"Small", "Medium", "Large"};
         do {
             type = listItems("Drink(s)", drinkTypes, true, scanner);
 
@@ -193,8 +194,7 @@ public class UserInterface {
                 break;
             }
 
-            System.out.println("Select your size (small, medium, large): ");
-            String size = scanner.nextLine();
+            String size = listItems("Size", sizeTypes, false, scanner);
             order.addItem(new Drink(type, size));
         } while (!type.isEmpty());
     }
