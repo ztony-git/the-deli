@@ -12,7 +12,7 @@ public class ReceiptUtil {
     private ReceiptUtil() {}
 
     public static String makeReceipt(Order order) {
-        return order.getDetails() + "\nTotal: " + order.getTotal() + "\n";
+        return order.getDetails() + "\nTotal: $" + order.getTotal() + "\n";
     }
 
     public static void saveReceipt(Order order) {
