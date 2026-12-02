@@ -26,6 +26,6 @@ public class PremiumTopping extends Topping {
     }
 
     public String toString(int size) {
-        return String.format("$%-5.2f | %s%s%n", getPrice(size), isExtra() ? "Extra " : "", getType());
+        return String.format("$%-4.2f | %s%s%n", getPrice(size), isExtra() ? "Extra " : "", getType());
     }
 }
