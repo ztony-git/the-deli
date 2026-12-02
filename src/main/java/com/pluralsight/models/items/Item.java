@@ -13,6 +13,10 @@ public abstract class Item {
         return type;
     }
 
+    public void setType(String type) {
+        this.type = type;
+    }
+
     public abstract BigDecimal getPrice();
 
 //    public abstract String toString();

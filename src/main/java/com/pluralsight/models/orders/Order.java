@@ -13,8 +13,16 @@ public class Order {
         this.items = new ArrayList<>();
     }
 
+    public Item getItem(int index){
+        return items.size() > index ? items.get(index) : null;
+    }
+
     public void addItem(Item item) {
         this.items.add(item);
+    }
+
+    public void removeItem(int index) {
+        this.items.remove(index);
     }
 
     public BigDecimal getTotal() {

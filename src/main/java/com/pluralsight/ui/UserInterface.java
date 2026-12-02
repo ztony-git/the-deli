@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 
 import com.pluralsight.models.items.Chips;
 import com.pluralsight.models.items.Drink;
+import com.pluralsight.models.items.Item;
 import com.pluralsight.models.items.sandwich.BLT;
 import com.pluralsight.models.items.sandwich.PhillyCheeseSteak;
 import com.pluralsight.models.items.sandwich.Sandwich;
@@ -25,6 +26,7 @@ public class UserInterface {
         String in;
 
         do {
+            separator();
             System.out.println("1) New Order\n" +
                     "0) Exit");
             in = scanner.nextLine();
@@ -44,18 +46,22 @@ public class UserInterface {
         String in;
 
         do {
-            System.out.println("1) Add Sandwich\n" +
-                    "2) Add Drink\n" +
-                    "3) Add Chips\n" +
-                    "4) Checkout\n" +
-                    "0) Cancel Order");
+            separator();
+            System.out.println("""
+                    1) Add Sandwich
+                    2) Add Drink
+                    3) Add Chips
+                    4) Edit Order
+                    5) Checkout
+                    0) Cancel Order""");
             in = scanner.nextLine();
 
             switch (in) {
                 case "1" -> addSandwichMenu(scanner);
                 case "2" -> addDrink(scanner);
                 case "3" -> addChips(scanner);
-                case "4" -> checkout(scanner);
+                case "4" -> editOrder(scanner);
+                case "5" -> checkout(scanner);
                 case "0" -> { return; }
                 default -> System.out.println("Invalid input");
             }
@@ -66,10 +72,12 @@ public class UserInterface {
         String in;
 
         do {
-            System.out.println("1) Add Custom Sandwich\n" +
-                    "2) Add BLT\n" +
-                    "3) Add Philly Cheese Steak\n" +
-                    "0) Cancel Order");
+            separator();
+            System.out.println("""
+                    1) Add Custom Sandwich
+                    2) Add BLT
+                    3) Add Philly Cheese Steak
+                    0) Cancel Order""");
             in = scanner.nextLine();
 
             switch (in) {
@@ -118,6 +126,7 @@ public class UserInterface {
     }
 
     public static void addCustomSandwich(Scanner scanner) {
+        separator();
         String[] breadTypes = {"White", "Wheat", "Rye", "Wrap"};
         String bread = listItems("Bread", breadTypes, false, scanner);
         System.out.println("Selected Bread: " + bread);
@@ -184,6 +193,7 @@ public class UserInterface {
     }
 
     public static void addDrink(Scanner scanner) {
+        separator();
         String type;
 
         String[] drinkTypes = {"Cola", "Lemonade", "Iced Tea", "Water"};
@@ -201,11 +211,11 @@ public class UserInterface {
     }
 
     public static void addChips(Scanner scanner) {
+        separator();
         String type;
 
-        String[] chipTypes = {"Classic", "BBQ", "Sour Cream", "Salt & Vinegar"};
         do {
-            type = listItems("Chips", chipTypes, true, scanner);
+            type = listItems("Chips", Chips.getOptions(), true, scanner);
 
             if (type.isEmpty()) {
                 break;
@@ -215,7 +225,66 @@ public class UserInterface {
         } while (!type.isEmpty());
     }
 
+    public static void editOrder(Scanner scanner) {
+        String in;
+
+        do {
+            separator();
+            System.out.println("Choose item to edit: ");
+            System.out.print(order.getDetails());
+            System.out.println("0) Cancel Edit");
+            in = scanner.nextLine();
+
+            int index = Integer.parseInt(in) - 1;
+
+            if (index == -1) {
+                return;
+            }
+
+            Item chosenItem = order.getItem(index);
+            if (chosenItem == null) {
+                System.out.println("Invalid item or index");
+            }
+
+            if (chosenItem instanceof Sandwich) {
+                // editSandwich
+            } else if (chosenItem instanceof Drink) {
+                // editDrink
+            } else if (chosenItem instanceof Chips) {
+                editChips(scanner, (Chips) chosenItem, index);
+            }
+        } while (!in.equalsIgnoreCase(""));
+    }
+
+    public static void editChips(Scanner scanner, Chips chips, int index) {
+        String in;
+        do {
+            separator();
+            System.out.println("Selected Item: ");
+            System.out.println(chips);
+            System.out.println("""
+                    1) Edit
+                    2) Remove
+                    0) Cancel Edit""");
+            in = scanner.nextLine();
+
+            switch (in) {
+                case "1" -> {
+                    String type = listItems("Chips", Chips.getOptions(), false, scanner);
+                    chips.setType(type);
+                }
+                case "2" -> order.removeItem(index);
+                case "0" -> {
+                    System.out.println("Cancelled edit for " + chips);
+                    return;
+                }
+                default -> System.out.println("Invalid item or index");
+            }
+        } while (!in.equalsIgnoreCase("0"));
+    }
+
     public static void checkout(Scanner scanner) {
+        separator();
         if (order.isEmpty()) {
             System.out.println("There is no order!");
             return;
@@ -240,5 +309,9 @@ public class UserInterface {
                 default -> System.out.println("Invalid input");
             }
         } while (!input.equalsIgnoreCase("0"));
+    }
+
+    public static void separator() {
+        System.out.println("------------------------------------------------------");
     }
 }

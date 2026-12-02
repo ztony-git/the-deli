@@ -1,11 +1,15 @@
 package com.pluralsight.models.items;
 
 import java.math.BigDecimal;
-import java.util.Locale;
 
 public class Chips extends Item {
+    private static String[] options = {"Classic", "BBQ", "Sour Cream", "Salt & Vinegar"};
     public Chips(String type) {
         super(type);
+    }
+
+    public static String[] getOptions() {
+        return options;
     }
 
     @Override
