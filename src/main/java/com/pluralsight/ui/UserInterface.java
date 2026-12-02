@@ -24,7 +24,8 @@ public class UserInterface {
         String in;
 
         do {
-            displayHomeMenu();
+            System.out.println("1) New Order\n" +
+                    "0) Exit");
             in = scanner.nextLine();
 
             switch (in) {
@@ -36,11 +37,6 @@ public class UserInterface {
                 default -> System.out.println("Invalid input");
             }
         } while(!in.equalsIgnoreCase("0"));
-    }
-
-    public static void displayHomeMenu() {
-        System.out.println("1) New Order\n" +
-                "0) Exit");
     }
 
     public static void displayOrdersMenu(Scanner scanner) {
@@ -55,10 +51,29 @@ public class UserInterface {
             in = scanner.nextLine();
 
             switch (in) {
-                case "1" -> addSandwich(scanner);
+                case "1" -> addSandwichMenu(scanner);
                 case "2" -> addDrink(scanner);
                 case "3" -> addChips(scanner);
                 case "4" -> checkout(scanner);
+                case "0" -> { return; }
+                default -> System.out.println("Invalid input");
+            }
+        } while (!in.equalsIgnoreCase("0"));
+    }
+
+    public static void addSandwichMenu(Scanner scanner) {
+        String in;
+
+        do {
+            System.out.println("1) Add Custom Sandwich\n" +
+//                    "2) Add BLT\n" +
+//                    "3) Add Philly Cheese Steak\n" +
+                    "0) Cancel Order");
+            in = scanner.nextLine();
+
+            switch (in) {
+                case "1" -> addSandwich(scanner);
+                case "0" -> { return; }
                 default -> System.out.println("Invalid input");
             }
         } while (!in.equalsIgnoreCase("0"));
@@ -68,7 +83,6 @@ public class UserInterface {
     public static void addSandwich(Scanner scanner) {
         System.out.println("Select your bread: ");
         String bread = scanner.nextLine();
-
 
         System.out.println("Select your size (4/8/12): ");
         int size = scanner.nextInt();
