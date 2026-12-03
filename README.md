@@ -151,6 +151,7 @@ A generic method that lists all available option and takes in user input to retu
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
 - Spring Boot integration
+- Use Enums instead of static lists for options
 - More JUnit tests
 
 ## Resources
