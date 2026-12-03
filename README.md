@@ -1,5 +1,5 @@
-# Project Title
-
+# The Deli
+A console app that allows users to purchase items from a deli.
 <!-- HOW TO USE THIS TEMPLATE
      Save it as README.md at the root of your project, next to pom.xml. Replace every comment like this one
      with your own text; comments do not show on GitHub, so what you leave untouched shows as an empty heading.
@@ -10,7 +10,7 @@
      Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
 
 ## Description of the Project
-
+This application allows users to purchase, edit, and checkout items from a deli. Users can seamlessly put in an order without having to wait or interact in a line. Users are also aware of what sandwiches, drinks, and chips are available at the deli.
 <!-- Three to five sentences. What the application does, who uses it, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
 
@@ -31,9 +31,9 @@
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
--
--
--
+- Users can order sandwiches, drinks, and chips.
+- Users can customize their order in case they need to change anything.
+- Bonus: Users can order predetermined items.
 
 ## User Stories
 
@@ -41,8 +41,14 @@
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
-- As a ..., I want ..., so that ...
-- As a ..., I want ..., so that ...
+- As a User, I want to interact with a menu, so that I can see what options are available in The Deli
+- As a User, I want to customize my order, so that I can purchase the items that I want
+- As a User, I want to get a receipt of my order, so that I can check what I bought and for how much anytime
+- As a User, I want to be able to customize my sandwich, so that I can add my favorites and create a sandwich I like
+- As a User, I want to be able to customize my drink and chips, so that I can put extras into my order or not order a sandwich
+- As a Developer, I want a mixed package architecture, so that the project is organized
+- As A User, I want to be able to edit my order, so that I if I change my mind I don't have to restart the whole process
+- As A User, I want the items to be differentiated by color, so that I can easily discern what I am buying
 
 ## Setup
 
@@ -56,8 +62,8 @@
 1. Clone this repository, or download it as a zip and unzip it.
 2. In IntelliJ: File > Open, pick the project folder (the one that holds `pom.xml`), press Open.
 3. Wait for IntelliJ to finish indexing (progress bar at the bottom).
-4. Open `src/main/java/com/pluralsight/YourMainClassName.java`. <!-- replace YourMainClassName with the class that has main -->
-5. Right-click inside the file and choose Run 'YourMainClassName.main()'.
+4. Open `src/main/java/com/pluralsight/Program.java`. <!-- replace YourMainClassName with the class that has main -->
+5. Right-click inside the file and choose Run 'Program.main()'.
 
 ### Data and configuration
 
@@ -68,12 +74,13 @@
      - `inventory.csv` sits at the project root, next to `pom.xml`. The program reads it at start.
      - `logs.txt` is created by the program at the project root on the first run. -->
 
--
+- `receipts` folder in project root
 
 ## Technologies Used
 
 - Java 17
 - IntelliJ IDEA
+- JUnit
 <!-- Add anything else you used: a library, Maven plugins, an external tool. For a console app this list is short. That is fine. -->
 
 ## Demo
@@ -102,31 +109,64 @@
      demo day and what you talk about in an interview. -->
 
 ```java
+    public static <T> String listItems(String listMessage, T[] list, boolean repeatable, Scanner scanner) {
+        StringBuilder listing = new StringBuilder();
+        listing.append("Select your ").append(listMessage);
+        if (repeatable) {
+            listing.append(" (empty line to go next)");
+        }
+        listing.append(":\n");
 
+        for (int i = 1; i <= list.length; i++) {
+            listing.append(i).append(". ").append(list[i - 1]).append("\n");
+        }
+        listing.delete(listing.length() - 1, listing.length());
+
+        String in = "";
+
+        do {
+            try {
+                System.out.println(listing);
+                String chosen = scanner.nextLine();
+
+                if (repeatable && chosen.isEmpty()) {
+                    return "";
+                } else if (chosen.isEmpty()) {
+                    throw new IndexOutOfBoundsException("Empty index!");
+                }
+
+                in = String.valueOf(list[Integer.parseInt(chosen) - 1]);
+            } catch (Exception ex) {
+                System.out.println(ex.getMessage());
+            }
+        } while (in.isEmpty());
+
+        return in;
+    }
 ```
+A generic method that lists all available option and takes in user input to return their chosen option. This reduces any repeated code and adheres to the DRY principle.
 
 ## Future Work
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
--
--
+- Spring Boot integration
+- More JUnit tests
 
 ## Resources
 
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
--
 
 ## Author
 
 <!-- Your name and, if you like, your GitHub profile link. For a team workshop, one line per person with what each one built. -->
 
-- **Your Name**
+- **Tony Zhang**
 
 ## Thanks
 
 <!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
 
-- Thank you to ... for ...
+- Thank you to Raymond for his guidance
