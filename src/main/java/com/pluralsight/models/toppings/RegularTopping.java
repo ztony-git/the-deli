@@ -1,5 +1,7 @@
 package com.pluralsight.models.toppings;
 
+import com.pluralsight.util.ColorUtil;
+
 import java.math.BigDecimal;
 
 public class RegularTopping extends Topping {
@@ -16,5 +18,10 @@ public class RegularTopping extends Topping {
     @Override
     public BigDecimal getPrice(int size) {
         return BigDecimal.ZERO;
+    }
+
+    @Override
+    public String toString() {
+        return ColorUtil.coloredString(getType(), ColorUtil.REGULAR_TOPPING);
     }
 }

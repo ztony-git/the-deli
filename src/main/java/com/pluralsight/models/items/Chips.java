@@ -1,5 +1,7 @@
 package com.pluralsight.models.items;
 
+import com.pluralsight.util.ColorUtil;
+
 import java.math.BigDecimal;
 
 public class Chips extends Item {
@@ -19,6 +21,8 @@ public class Chips extends Item {
 
     @Override
     public String toString() {
-        return String.format("$%-5.2f | Bag of %s Chips%n", getPrice(), getType());
+        return String.format("%s$%-5.2f%s | %sBag of %s Chips%s%n",
+                ColorUtil.setColor(ColorUtil.MONEY), getPrice(), ColorUtil.RESET,
+                ColorUtil.setColor(ColorUtil.CHIPS), getType(), ColorUtil.RESET);
     }
 }

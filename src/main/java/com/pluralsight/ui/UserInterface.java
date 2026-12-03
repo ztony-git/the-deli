@@ -12,7 +12,8 @@ import com.pluralsight.models.toppings.Sauce;
 import com.pluralsight.models.toppings.Topping;
 import com.pluralsight.models.toppings.premium.Cheese;
 import com.pluralsight.models.toppings.premium.Meat;
-import com.pluralsight.services.ReceiptUtil;
+import com.pluralsight.util.ColorUtil;
+import com.pluralsight.util.ReceiptUtil;
 
 import java.util.ArrayList;
 import java.util.List;

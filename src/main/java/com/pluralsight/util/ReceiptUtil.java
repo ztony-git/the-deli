@@ -1,4 +1,4 @@
-package com.pluralsight.services;
+package com.pluralsight.util;
 
 import com.pluralsight.models.orders.Order;
 

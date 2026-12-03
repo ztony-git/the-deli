@@ -4,6 +4,7 @@ import com.pluralsight.models.items.Item;
 import com.pluralsight.models.toppings.RegularTopping;
 import com.pluralsight.models.toppings.Topping;
 import com.pluralsight.models.toppings.premium.PremiumTopping;
+import com.pluralsight.util.ColorUtil;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -105,7 +106,9 @@ public class Sandwich extends Item {
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
-        builder.append(String.format("$%-5.2f | %s\" %s%s Sandwich%n", getPrice(), size, isToasted ? "Toasted " : "", getType()));
+        builder.append(String.format("%s$%-5.2f%s | %s%s\" %s%s Sandwich%s%n",
+                ColorUtil.setColor(ColorUtil.MONEY), getPrice(), ColorUtil.RESET,
+                ColorUtil.setColor(ColorUtil.SANDWICH), size, isToasted ? "Toasted " : "", getType(), ColorUtil.RESET));
         StringBuilder regularToppings = new StringBuilder();
         regularToppings.append("\tRegular Toppings: ");
         StringBuilder premiumToppings = new StringBuilder();

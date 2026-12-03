@@ -1,5 +1,7 @@
 package com.pluralsight.models.toppings.premium;
 
+import com.pluralsight.util.ColorUtil;
+
 import java.math.BigDecimal;
 
 public class Cheese extends PremiumTopping {
@@ -24,5 +26,17 @@ public class Cheese extends PremiumTopping {
         }
 
         return price;
+    }
+
+    @Override
+    public String toString() {
+        return ColorUtil.coloredString(getType(), ColorUtil.CHEESE);
+    }
+
+    @Override
+    public String toString(int size) {
+        return String.format("%s$%-4.2f%s | %s%s%n", ColorUtil.setColor(ColorUtil.MONEY), getPrice(size), ColorUtil.RESET,
+                isExtra() ? ColorUtil.coloredString("Extra ", ColorUtil.CHEESE) : "",
+                this);
     }
 }
