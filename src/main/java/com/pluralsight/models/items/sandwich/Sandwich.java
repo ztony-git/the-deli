@@ -10,6 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Sandwich extends Item {
+    private static final String[] breadOptions = {"White", "Wheat", "Rye", "Wrap"};
+    private static final Integer[] sizeOptions = {4, 8, 12};
+
     private int size;
     private boolean isToasted;
     private List<Topping> toppings;
@@ -28,6 +31,14 @@ public class Sandwich extends Item {
         this.toppings = toppings;
     }
 
+    public static String[] getBreadOptions() {
+        return breadOptions;
+    }
+
+    public static Integer[] getSizeOptions() {
+        return sizeOptions;
+    }
+
     public int getSize() {
         return size;
     }
@@ -44,6 +55,10 @@ public class Sandwich extends Item {
         isToasted = toasted;
     }
 
+    public Topping getTopping(int index){
+        return toppings.get(index);
+    }
+
     public List<Topping> getToppings() {
         return toppings;
     }
@@ -56,13 +71,13 @@ public class Sandwich extends Item {
         this.toppings.add(topping);
     }
 
-    public void removeTopping(Topping topping) {
-        this.toppings.remove(topping);
+    public void removeTopping(int index) {
+        toppings.remove(index);
     }
 
     @Override
     public BigDecimal getPrice() {
-        BigDecimal price = BigDecimal.ZERO;
+        BigDecimal price;
 
         switch (size) {
             case 4 -> price = new BigDecimal("5.50");
@@ -78,6 +93,15 @@ public class Sandwich extends Item {
         return price;
     }
 
+    public String toppingsToString() {
+        StringBuilder builder = new StringBuilder();
+        for (int i = 1; i <= toppings.size(); i++) {
+            builder.append(i).append(") ").append(toppings.get(i - 1).toString()).append("\n");
+        }
+
+        return builder.toString();
+    }
+
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
@@ -89,9 +113,9 @@ public class Sandwich extends Item {
 
         toppings.forEach(topping -> {
             if  (topping instanceof RegularTopping) {
-                regularToppings.append(topping + ", ");
+                regularToppings.append(topping).append(", ");
             } else if (topping instanceof PremiumTopping) {
-                premiumToppings.append("\t" + ((PremiumTopping) topping).toString(size));
+                premiumToppings.append("\t").append(((PremiumTopping) topping).toString(size));
             }
         });
 

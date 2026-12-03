@@ -127,20 +127,17 @@ public class UserInterface {
 
     public static void addCustomSandwich(Scanner scanner) {
         separator();
-        String[] breadTypes = {"White", "Wheat", "Rye", "Wrap"};
-        String bread = listItems("Bread", breadTypes, false, scanner);
+        String bread = listItems("Bread", Sandwich.getBreadOptions(), false, scanner);
         System.out.println("Selected Bread: " + bread);
 
-        Integer[] sizes = {4, 8, 12};
-        Integer size = (Integer.parseInt(listItems("Sandwich Size", sizes, false, scanner)));
+        Integer size = (Integer.parseInt(listItems("Sandwich Size", Sandwich.getSizeOptions(), false, scanner)));
         System.out.println("Selected Size: " + size + "\"");
 
         List<Topping> toppings = new ArrayList<>();
         String input = "";
 
-        String[] meatTypes = {"Steak", "Ham", "Salami", "Roast Beef", "Chicken", "Bacon"};
         do {
-            input = listItems("Meat(s)", meatTypes, true, scanner);
+            input = listItems("Meat(s)", Meat.getOptions(), true, scanner);
 
             if (input.isEmpty()) {
                 break;
@@ -151,9 +148,8 @@ public class UserInterface {
             toppings.add(new Meat(input, scanner.nextLine().equalsIgnoreCase("Yes")));
         } while (!input.isEmpty());
 
-        String[] cheeseTypes = {"American", "Provolone", "Cheddar", "Swiss"};
         do {
-            input = listItems("Cheese(s)", cheeseTypes, true, scanner);
+            input = listItems("Cheese(s)", Cheese.getOptions(), true, scanner);
 
             if (input.isEmpty()) {
                 break;
@@ -164,9 +160,8 @@ public class UserInterface {
             toppings.add(new Cheese(input, scanner.nextLine().equalsIgnoreCase("Yes")));
         } while (!input.isEmpty());
 
-        String[] toppingTypes = {"Lettuce", "Peppers", "Onions", "Tomatoes", "Jalapeños", "Cucumbers", "Pickles", "Guacamole", "Mushrooms"};
         do {
-            input = listItems("Topping(s)", toppingTypes, true, scanner);
+            input = listItems("Topping(s)", RegularTopping.getOptions(), true, scanner);
 
             if (input.isEmpty()) {
                 break;
@@ -175,9 +170,8 @@ public class UserInterface {
             toppings.add(new RegularTopping(input));
         } while (!input.isEmpty());
 
-        String[] sauceTypes = {"Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette", "Ranch"};
         do {
-            input = listItems("Sauce(s)", sauceTypes, true, scanner);
+            input = listItems("Sauce(s)", Sauce.getOptions(), true, scanner);
 
             if (input.isEmpty()) {
                 break;
@@ -245,13 +239,6 @@ public class UserInterface {
             }
 
             editItemMenu(scanner, chosenItem, index);
-//            if (chosenItem instanceof Sandwich) {
-//                // editSandwich
-//            } else if (chosenItem instanceof Drink) {
-//                editDrinkMenu(scanner, (Drink) chosenItem, index); ;
-//            } else if (chosenItem instanceof Chips) {
-//                editChips(scanner, (Chips) chosenItem, index);
-//            }
         } while (!in.equalsIgnoreCase(""));
     }
 
@@ -270,11 +257,11 @@ public class UserInterface {
             switch (in) {
                 case "1" -> {
                     if (chosenItem instanceof Sandwich) {
-                        // editSandwich
+                        editSandwich(scanner, (Sandwich) chosenItem);
                     } else if (chosenItem instanceof Drink) {
-                        editDrink(scanner, (Drink) chosenItem, index);
+                        editDrink(scanner, (Drink) chosenItem);
                     } else if (chosenItem instanceof Chips) {
-                        editChips(scanner, (Chips) chosenItem, index);
+                        editChips(scanner, (Chips) chosenItem);
                     }
                 }
                 case "2" -> {
@@ -290,7 +277,199 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static void editDrink(Scanner scanner, Drink drink, int index) {
+    public static void editSandwich(Scanner scanner, Sandwich sandwich) {
+        String in;
+        do {
+            separator();
+            System.out.println("Choose option to edit for " + sandwich);
+            System.out.println("""
+                    1) Bread Type
+                    2) Size
+                    3) Toasted
+                    4) Toppings
+                    0) Cancel""");
+            in = scanner.nextLine();
+
+            switch (in) {
+                case "1" -> {
+                    String type = listItems("Bread Types", Sandwich.getBreadOptions(), false, scanner);
+                    sandwich.setType(type);
+                }
+                case "2" -> {
+                    int size = Integer.parseInt(listItems("Size", Sandwich.getSizeOptions(), false, scanner));
+                    sandwich.setSize(size);
+                }
+                case "3" -> {
+                    System.out.println("Would you like your sandwich toasted? (yes/no): ");
+                    String toasted = scanner.nextLine();
+                    sandwich.setToasted(toasted.equalsIgnoreCase("Yes"));
+                }
+                case "4" -> editSandwichToppings(scanner, sandwich);
+                case "0" -> {
+                    System.out.println("Cancelled edit for " + sandwich);
+                    return;
+                }
+            }
+        } while (!in.equalsIgnoreCase("0"));
+    }
+
+    public static void editSandwichToppings(Scanner scanner, Sandwich sandwich) {
+        String in;
+
+        do {
+            separator();
+            System.out.println("Choose topping to edit: ");
+            System.out.print(sandwich.toppingsToString());
+            System.out.println("""
+            A) Add Topping
+            0) Cancel Edit""");
+            in = scanner.nextLine();
+
+            if (in.equalsIgnoreCase("A")) {
+                addSandwichToppings(scanner, sandwich);
+                break;
+            }
+
+            int index = Integer.parseInt(in) - 1;
+
+            if (index == -1) {
+                return;
+            }
+
+            Topping chosenTopping = sandwich.getTopping(index);
+            if (chosenTopping == null) {
+                System.out.println("Invalid item or index");
+            }
+
+            editTopping(scanner, sandwich, chosenTopping, index);
+        } while (!in.equalsIgnoreCase(""));
+    }
+
+    public static void editTopping(Scanner scanner, Sandwich sandwich, Topping topping, int index) {
+        String in;
+        do {
+            separator();
+            System.out.println("Selected Topping: ");
+            System.out.println(topping);
+            System.out.println("""
+                    1) Edit
+                    2) Remove
+                    0) Cancel Edit""");
+            in = scanner.nextLine();
+
+            switch (in) {
+                case "1" -> {
+//                    String type = listItems(topping.getClass().getSimpleName(), topping.getOptionsFromObject(), false, scanner);
+//                    topping.setType(type);
+                    if (topping instanceof Meat) {
+                        String type = listItems("Meats", Meat.getOptions(), false, scanner);
+                        topping.setType(type);
+
+                        System.out.println("Extra meat? (yes/no): ");
+                        ((Meat) topping).setExtra(scanner.nextLine().equalsIgnoreCase("Yes"));
+                    } else if (topping instanceof Cheese) {
+                        String type = listItems("Cheeses", Cheese.getOptions(), false, scanner);
+                        topping.setType(type);
+
+                        System.out.println("Extra meat? (yes/no): ");
+                        ((Cheese) topping).setExtra(scanner.nextLine().equalsIgnoreCase("Yes"));
+                    } else if (topping instanceof RegularTopping) {
+                        String type = listItems("Toppings", RegularTopping.getOptions(), false, scanner);
+                        topping.setType(type);
+                    } else if (topping instanceof Sauce) {
+                        String type = listItems("Sauces", Sauce.getOptions(), false, scanner);
+                        topping.setType(type);
+                    }
+                }
+                case "2" -> {
+                    sandwich.removeTopping(index);
+                    return;
+                }
+                case "0" -> {
+                    System.out.println("Cancelled edit for " + topping);
+                    return;
+                }
+                default -> System.out.println("Invalid item or index");
+            }
+        } while (!in.equalsIgnoreCase("0"));
+    }
+
+    public static void addSandwichToppings(Scanner scanner, Sandwich sandwich) {
+        String in;
+        do {
+            separator();
+            System.out.println("""
+                    Select type of topping to insert:
+                    1) Meat
+                    2) Cheese
+                    3) Regular Toppings
+                    4) Sauce
+                    0) Cancel""");
+
+            in = scanner.nextLine();
+            switch (in) {
+                case "1" -> {
+                    String meat = "";
+                    do {
+                        meat = listItems("Meat(s)", Meat.getOptions(), true, scanner);
+
+                        if (meat.isEmpty()) {
+                            break;
+                        }
+
+                        System.out.println("Extra meat? (yes/no): ");
+
+                        sandwich.addTopping(new Meat(meat, scanner.nextLine().equalsIgnoreCase("Yes")));
+                    } while (!meat.isEmpty());
+                }
+                case "2" -> {
+                    String cheese = "";
+                    do {
+                        cheese = listItems("Cheese(s)", Cheese.getOptions(), true, scanner);
+
+                        if (cheese.isEmpty()) {
+                            break;
+                        }
+
+                        System.out.println("Extra cheese? (yes/no): ");
+
+                        sandwich.addTopping(new Cheese(cheese, scanner.nextLine().equalsIgnoreCase("Yes")));
+                    } while (!cheese.isEmpty());
+                }
+                case "3" -> {
+                    String topping = "";
+                    do {
+                        topping = listItems("Topping(s)", RegularTopping.getOptions(), true, scanner);
+
+                        if (topping.isEmpty()) {
+                            break;
+                        }
+
+                        sandwich.addTopping(new RegularTopping(topping));
+                    } while (!topping.isEmpty());
+                }
+                case "4" -> {
+                    String sauce = "";
+                    do {
+                        sauce = listItems("Sauce(s)", Sauce.getOptions(), true, scanner);
+
+                        if (sauce.isEmpty()) {
+                            break;
+                        }
+
+                        sandwich.addTopping(new Sauce(sauce));
+                    } while (!sauce.isEmpty());
+                }
+                case "0" -> {
+                    System.out.println("Cancelled topping insert for " + sandwich);
+                    return;
+                }
+                default -> System.out.println("Invalid type or index");
+            }
+        } while (!in.equalsIgnoreCase("0"));
+    }
+
+    public static void editDrink(Scanner scanner, Drink drink) {
         String in;
         do {
             separator();
@@ -318,7 +497,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static void editChips(Scanner scanner, Chips chips, int index) {
+    public static void editChips(Scanner scanner, Chips chips) {
         String in;
         do {
             separator();

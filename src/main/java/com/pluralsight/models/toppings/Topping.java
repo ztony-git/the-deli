@@ -3,6 +3,7 @@ package com.pluralsight.models.toppings;
 import java.math.BigDecimal;
 
 public abstract class Topping {
+
     private String type;
 
     public Topping(String type) {

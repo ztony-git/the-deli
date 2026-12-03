@@ -3,8 +3,14 @@ package com.pluralsight.models.toppings.premium;
 import java.math.BigDecimal;
 
 public class Cheese extends PremiumTopping {
+    private static final String[] options = {"American", "Provolone", "Cheddar", "Swiss"};
+
     public Cheese(String type, boolean extra) {
         super(type, extra);
+    }
+
+    public static String[] getOptions() {
+        return options;
     }
 
     @Override
