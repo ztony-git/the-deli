@@ -30,6 +30,15 @@ public class PremiumTopping extends Topping {
         return getType();
     }
 
+    @Override
+    public String toStringRaw() {
+        return this.toStringRaw(4);
+    }
+
+    public String toStringRaw(int size) {
+        return String.format("$%-4.2f | %s%s%n", getPrice(size), isExtra() ? "Extra " : "", getType());
+    }
+
     public String toString(int size) {
         return String.format("$%-4.2f | %s%s%n", getPrice(size), isExtra() ? "Extra " : "", getType());
     }

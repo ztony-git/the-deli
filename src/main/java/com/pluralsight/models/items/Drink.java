@@ -41,6 +41,11 @@ public class Drink extends Item {
     }
 
     @Override
+    public String toStringRaw() {
+        return String.format("$%-5.2f | %s %s%n",getPrice(), size, getType());
+    }
+
+    @Override
     public String toString() {
         return String.format("%s$%-5.2f%s | %s%s %s%s%n",
                 ColorUtil.setColor(ColorUtil.MONEY), getPrice(), ColorUtil.RESET,

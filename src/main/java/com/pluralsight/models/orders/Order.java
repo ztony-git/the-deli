@@ -43,6 +43,15 @@ public class Order {
         return sb.toString();
     }
 
+    public String getDetailsRaw() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= items.size(); i++) {
+            sb.append(i).append(". ").append(items.get(i-1).toStringRaw());
+        }
+
+        return sb.toString();
+    }
+
     public boolean isEmpty() {
         return this.items.isEmpty();
     }

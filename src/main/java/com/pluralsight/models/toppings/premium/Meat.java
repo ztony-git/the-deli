@@ -36,6 +36,11 @@ public class Meat extends PremiumTopping {
     public String toString(int size) {
         return String.format("%s$%-4.2f%s | %s%s%n", ColorUtil.setColor(ColorUtil.MONEY), getPrice(size), ColorUtil.RESET,
                 isExtra() ? ColorUtil.coloredString("Extra ", ColorUtil.MEAT) : "",
-                this);
+                getType());
+    }
+
+    @Override
+    public String toStringRaw(int size) {
+        return String.format("$%-4.2f | %s%s%n", getPrice(size), isExtra() ? "Extra " : "", getType());
     }
 }

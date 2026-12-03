@@ -20,6 +20,11 @@ public class Chips extends Item {
     }
 
     @Override
+    public String toStringRaw() {
+        return String.format("$%-5.2f | Bag of %s Chips%n", getPrice(), getType());
+    }
+
+    @Override
     public String toString() {
         return String.format("%s$%-5.2f%s | %sBag of %s Chips%s%n",
                 ColorUtil.setColor(ColorUtil.MONEY), getPrice(), ColorUtil.RESET,

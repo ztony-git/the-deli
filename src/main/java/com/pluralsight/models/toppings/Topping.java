@@ -24,4 +24,6 @@ public abstract class Topping {
     public String toString() {
         return type;
     }
+
+    public abstract String toStringRaw();
 }

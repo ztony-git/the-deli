@@ -24,4 +24,9 @@ public class RegularTopping extends Topping {
     public String toString() {
         return ColorUtil.coloredString(getType(), ColorUtil.REGULAR_TOPPING);
     }
+
+    @Override
+    public String toStringRaw() {
+        return getType();
+    }
 }

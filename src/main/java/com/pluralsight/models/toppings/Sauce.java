@@ -23,4 +23,9 @@ public class Sauce extends Topping {
     public String toString() {
         return ColorUtil.coloredString(getType(), ColorUtil.SAUCE);
     }
+
+    @Override
+    public String toStringRaw() {
+        return getType();
+    }
 }

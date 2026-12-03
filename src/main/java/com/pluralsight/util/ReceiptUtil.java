@@ -15,6 +15,10 @@ public class ReceiptUtil {
         return order.getDetails() + "\nTotal: $" + order.getTotal() + "\n";
     }
 
+    public static String makeReceiptRaw(Order order) {
+        return order.getDetailsRaw() + "\nTotal: $" + order.getTotal() + "\n";
+    }
+
     public static void saveReceipt(Order order) {
         LocalDateTime time = LocalDateTime.now();
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
@@ -22,7 +26,7 @@ public class ReceiptUtil {
 
         try {
             BufferedWriter bw = new BufferedWriter(new FileWriter(file));
-            bw.write(makeReceipt(order));
+            bw.write(makeReceiptRaw(order));
             bw.close();
         } catch (IOException e) {
             throw new RuntimeException(e);

@@ -20,4 +20,5 @@ public abstract class Item {
     public abstract BigDecimal getPrice();
 
 //    public abstract String toString();
+    public abstract String toStringRaw();
 }

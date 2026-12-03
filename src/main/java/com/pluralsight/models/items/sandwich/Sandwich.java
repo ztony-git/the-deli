@@ -127,4 +127,28 @@ public class Sandwich extends Item {
 
         return builder.toString();
     }
+
+
+    @Override
+    public String toStringRaw() {
+        StringBuilder builder = new StringBuilder();
+        builder.append(String.format("$%-5.2f | %s\" %s%s Sandwich%n",getPrice(), size, isToasted ? "Toasted " : "", getType()));
+        StringBuilder regularToppings = new StringBuilder();
+        regularToppings.append("\tRegular Toppings: ");
+        StringBuilder premiumToppings = new StringBuilder();
+        premiumToppings.append("\tPremium Toppings: \n");
+
+        toppings.forEach(topping -> {
+            if  (topping instanceof RegularTopping) {
+                regularToppings.append(topping.toStringRaw()).append(", ");
+            } else if (topping instanceof PremiumTopping) {
+                premiumToppings.append("\t").append(((PremiumTopping) topping).toStringRaw(size));
+            }
+        });
+
+        builder.append(regularToppings, 0, regularToppings.lastIndexOf(",")).append("\n");
+        builder.append(premiumToppings);
+
+        return builder.toString();
+    }
 }
