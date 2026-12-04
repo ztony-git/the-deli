@@ -2,6 +2,7 @@ package com.pluralsight.models.items.sandwich;
 
 import com.pluralsight.models.items.Item;
 import com.pluralsight.models.toppings.RegularTopping;
+import com.pluralsight.models.toppings.Sauce;
 import com.pluralsight.models.toppings.Topping;
 import com.pluralsight.models.toppings.premium.PremiumTopping;
 import com.pluralsight.util.ColorUtil;
@@ -109,19 +110,24 @@ public class Sandwich extends Item {
         builder.append(String.format("%s$%-5.2f%s | %s%s\" %s%s Sandwich%s%n",
                 ColorUtil.setColor(ColorUtil.MONEY), getPrice(), ColorUtil.RESET,
                 ColorUtil.setColor(ColorUtil.SANDWICH), size, isToasted ? "Toasted " : "", getType(), ColorUtil.RESET));
+        StringBuilder sauces = new StringBuilder();
+        sauces.append("\tSauces: ");
         StringBuilder regularToppings = new StringBuilder();
         regularToppings.append("\tRegular Toppings: ");
         StringBuilder premiumToppings = new StringBuilder();
         premiumToppings.append("\tPremium Toppings: \n");
 
         toppings.forEach(topping -> {
-            if  (topping instanceof RegularTopping) {
+            if  (topping instanceof Sauce) {
+                sauces.append(topping).append(", ");
+            } else if  (topping instanceof RegularTopping) {
                 regularToppings.append(topping).append(", ");
             } else if (topping instanceof PremiumTopping) {
                 premiumToppings.append("\t").append(((PremiumTopping) topping).toString(size));
             }
         });
 
+        builder.append(sauces, 0, sauces.lastIndexOf(",")).append("\n");
         builder.append(regularToppings, 0, regularToppings.lastIndexOf(",")).append("\n");
         builder.append(premiumToppings);
 
