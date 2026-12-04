@@ -170,6 +170,8 @@ A generic method that lists all available option and takes in user input to retu
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
+- ASCII Art Generator: <https://patorjk.com/software/taag/#p=display&f=Graffiti&t=Hello&x=none&v=4&h=4&w=80&we=false>
+- Class Diagram Generator: <https://app.diagrams.net/>
 
 ## Author
 
