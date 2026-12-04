@@ -12,17 +12,23 @@ import com.pluralsight.models.toppings.Sauce;
 import com.pluralsight.models.toppings.Topping;
 import com.pluralsight.models.toppings.premium.Cheese;
 import com.pluralsight.models.toppings.premium.Meat;
-import com.pluralsight.util.ColorUtil;
+import com.pluralsight.services.OrderService;
 import com.pluralsight.util.ReceiptUtil;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+@Component
 public class UserInterface {
-    public static final Order order = new Order();
+    private final Order order;
 
-    public static void display() {
+    public UserInterface(OrderService orderService) {
+        this.order = orderService.getOrder();
+    }
+
+    public void display() {
         Scanner scanner = new Scanner(System.in);
         String in;
 
@@ -43,7 +49,7 @@ public class UserInterface {
         } while(!in.equalsIgnoreCase("0"));
     }
 
-    public static void displayOrdersMenu(Scanner scanner) {
+    public void displayOrdersMenu(Scanner scanner) {
         String in;
 
         do {
@@ -69,7 +75,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static void addSandwichMenu(Scanner scanner) {
+    public void addSandwichMenu(Scanner scanner) {
         String in;
 
         do {
@@ -91,7 +97,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static <T> String listItems(String listMessage, T[] list, boolean repeatable, Scanner scanner) {
+    public <T> String listItems(String listMessage, T[] list, boolean repeatable, Scanner scanner) {
         StringBuilder listing = new StringBuilder();
         listing.append("Select your ").append(listMessage);
         if (repeatable) {
@@ -126,7 +132,7 @@ public class UserInterface {
         return in;
     }
 
-    public static void addCustomSandwich(Scanner scanner) {
+    public void addCustomSandwich(Scanner scanner) {
         separator();
         String bread = listItems("Bread", Sandwich.getBreadOptions(), false, scanner);
         System.out.println("Selected Bread: " + bread);
@@ -187,7 +193,7 @@ public class UserInterface {
         order.addItem(new Sandwich(bread, size, isToasted, toppings));
     }
 
-    public static void addDrink(Scanner scanner) {
+    public void addDrink(Scanner scanner) {
         separator();
         String type;
 
@@ -203,7 +209,7 @@ public class UserInterface {
         } while (!type.isEmpty());
     }
 
-    public static void addChips(Scanner scanner) {
+    public void addChips(Scanner scanner) {
         separator();
         String type;
 
@@ -218,7 +224,7 @@ public class UserInterface {
         } while (!type.isEmpty());
     }
 
-    public static void editOrder(Scanner scanner) {
+    public void editOrder(Scanner scanner) {
         String in;
 
         do {
@@ -243,7 +249,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase(""));
     }
 
-    public static void editItemMenu(Scanner scanner, Item chosenItem, int index) {
+    public void editItemMenu(Scanner scanner, Item chosenItem, int index) {
         String in;
         do {
             separator();
@@ -278,7 +284,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static void editSandwich(Scanner scanner, Sandwich sandwich) {
+    public void editSandwich(Scanner scanner, Sandwich sandwich) {
         String in;
         do {
             separator();
@@ -314,7 +320,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static void editSandwichToppings(Scanner scanner, Sandwich sandwich) {
+    public void editSandwichToppings(Scanner scanner, Sandwich sandwich) {
         String in;
 
         do {
@@ -346,7 +352,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase(""));
     }
 
-    public static void editTopping(Scanner scanner, Sandwich sandwich, Topping topping, int index) {
+    public void editTopping(Scanner scanner, Sandwich sandwich, Topping topping, int index) {
         String in;
         do {
             separator();
@@ -395,7 +401,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static void addSandwichToppings(Scanner scanner, Sandwich sandwich) {
+    public void addSandwichToppings(Scanner scanner, Sandwich sandwich) {
         String in;
         do {
             separator();
@@ -470,7 +476,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static void editDrink(Scanner scanner, Drink drink) {
+    public void editDrink(Scanner scanner, Drink drink) {
         String in;
         do {
             separator();
@@ -498,7 +504,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static void editChips(Scanner scanner, Chips chips) {
+    public void editChips(Scanner scanner, Chips chips) {
         String in;
         do {
             separator();
@@ -521,7 +527,7 @@ public class UserInterface {
         } while (!in.equalsIgnoreCase("0"));
     }
 
-    public static void checkout(Scanner scanner) {
+    public void checkout(Scanner scanner) {
         separator();
         if (order.isEmpty()) {
             System.out.println("There is no order!");
@@ -549,7 +555,7 @@ public class UserInterface {
         } while (!input.equalsIgnoreCase("0"));
     }
 
-    public static void separator() {
+    public void separator() {
         System.out.println("------------------------------------------------------");
     }
 }
