@@ -32,12 +32,12 @@ public class SandwichService {
         orderService.addItem(sandwichObject);
     }
 
-    private Topping createTopping(ToppingRequest request) {
-        return switch (request.getCategory().toUpperCase()) {
-            case "REGULAR" -> new RegularTopping(request.getType());
-            case "SAUCE" -> new Sauce(request.getType());
-            case "MEAT" -> new Meat(request.getType(), request.isExtra());
-            case "CHEESE" -> new Cheese(request.getType(), request.isExtra());
+    private Topping createTopping(ToppingRequest topping) {
+        return switch (topping.getCategory().toUpperCase()) {
+            case "REGULAR" -> new RegularTopping(topping.getType());
+            case "SAUCE" -> new Sauce(topping.getType());
+            case "MEAT" -> new Meat(topping.getType(), topping.isExtra());
+            case "CHEESE" -> new Cheese(topping.getType(), topping.isExtra());
             default -> throw new IllegalArgumentException("Invalid topping category");
         };
     }
