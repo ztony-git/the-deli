@@ -13,6 +13,7 @@ import com.pluralsight.models.toppings.Topping;
 import com.pluralsight.models.toppings.premium.Cheese;
 import com.pluralsight.models.toppings.premium.Meat;
 import com.pluralsight.services.OrderService;
+import com.pluralsight.util.ColorUtil;
 import com.pluralsight.util.ReceiptUtil;
 import org.springframework.stereotype.Component;
 
@@ -29,6 +30,15 @@ public class UserInterface {
     }
 
     public void display() {
+        // ascii art obtained from https://patorjk.com/software/taag/#p=display&f=Graffiti&t=Hello&x=none&v=4&h=4&w=80&we=false
+        System.out.println(ColorUtil.gradientString("                                              \n" +
+                "  ▄▄▄▄▄▄▄                 ▄▄▄▄▄▄        ▄▄    \n" +
+                " █▀▀██▀▀▀▀ █▄            █▀██▀▀██        ██   \n" +
+                "    ██     ██              ██   ██       ██ ▀▀\n" +
+                "    ██     ████▄ ▄█▀█▄     ██   ██ ▄█▀█▄ ██ ██\n" +
+                "    ██     ██ ██ ██▄█▀   ▄ ██   ██ ██▄█▀ ██ ██\n" +
+                "    ▀██▄  ▄██ ██▄▀█▄▄▄   ▀██▀███▀ ▄▀█▄▄▄▄██▄██\n", new int[]{255, 125, 93}, new int[]{140, 30, 3}));
+
         Scanner scanner = new Scanner(System.in);
         String in;
 
