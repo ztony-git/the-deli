@@ -37,7 +37,7 @@ public class Cheese extends PremiumTopping {
     public String toString(int size) {
         return String.format("%s$%-4.2f%s | %s%s%n", ColorUtil.setColor(ColorUtil.MONEY), getPrice(size), ColorUtil.RESET,
                 isExtra() ? ColorUtil.coloredString("Extra ", ColorUtil.CHEESE) : "",
-                getType());
+                ColorUtil.coloredString(getType(), ColorUtil.CHEESE));
     }
 
     @Override
