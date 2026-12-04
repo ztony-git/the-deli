@@ -1,5 +1,5 @@
 # The Deli
-A console app that allows users to purchase items from a deli.
+A console app that allows users to purchase items from a deli while accepting HTTP requests.
 <!-- HOW TO USE THIS TEMPLATE
      Save it as README.md at the root of your project, next to pom.xml. Replace every comment like this one
      with your own text; comments do not show on GitHub, so what you leave untouched shows as an empty heading.
@@ -10,7 +10,7 @@ A console app that allows users to purchase items from a deli.
      Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
 
 ## Description of the Project
-This application allows users to purchase, edit, and checkout items from a deli. Users can seamlessly put in an order without having to wait or interact in a line. Users are also aware of what sandwiches, drinks, and chips are available at the deli.
+This application allows users to purchase, edit, and checkout items from a deli. Users can seamlessly put in an order without having to wait or interact in a line. Users are also aware of what sandwiches, drinks, and chips are available at the deli. Users can also add and check their order online through HTTP requests.
 <!-- Three to five sentences. What the application does, who uses it, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
 
@@ -34,6 +34,10 @@ This application allows users to purchase, edit, and checkout items from a deli.
 - Users can order sandwiches, drinks, and chips.
 - Users can customize their order in case they need to change anything.
 - Bonus: Users can order predetermined items.
+- `/orders` getOrderDetails() - return Order raw details
+- `/orders/sandwich` addSandwich() - Adds a sandwich to the order object
+- `/orders/drink` addDrink() - Adds a drink to the order object
+- `/orders/chips` addChips() - Adds chips to the order object
 
 ## User Stories
 
@@ -49,6 +53,7 @@ This application allows users to purchase, edit, and checkout items from a deli.
 - As a Developer, I want a mixed package architecture, so that the project is organized
 - As A User, I want to be able to edit my order, so that I if I change my mind I don't have to restart the whole process
 - As A User, I want the items to be differentiated by color, so that I can easily discern what I am buying
+- As A User, I want to be able to order without the CLI, so that I don't have to run and compile the program to order
 
 ## Setup
 
@@ -62,8 +67,8 @@ This application allows users to purchase, edit, and checkout items from a deli.
 1. Clone this repository, or download it as a zip and unzip it.
 2. In IntelliJ: File > Open, pick the project folder (the one that holds `pom.xml`), press Open.
 3. Wait for IntelliJ to finish indexing (progress bar at the bottom).
-4. Open `src/main/java/com/pluralsight/Program.java`. <!-- replace YourMainClassName with the class that has main -->
-5. Right-click inside the file and choose Run 'Program.main()'.
+4. Open `src/main/java/com/pluralsight/Application.java`. <!-- replace YourMainClassName with the class that has main -->
+5. Right-click inside the file and choose Run 'Application.main()'.
 
 ### Data and configuration
 
@@ -81,6 +86,8 @@ This application allows users to purchase, edit, and checkout items from a deli.
 - Java 17
 - IntelliJ IDEA
 - JUnit
+- Spring Boot
+- Spring Boot MVC
 <!-- Add anything else you used: a library, Maven plugins, an external tool. For a console app this list is short. That is fine. -->
 
 ## Demo
@@ -101,6 +108,8 @@ This application allows users to purchase, edit, and checkout items from a deli.
 ![Main menu](images/menu.png)
 
 ![One feature in action](images/feature.png)
+
+![One feature in action](images/feature2.png)
 
 ## A piece of code I am proud of
 
@@ -150,7 +159,9 @@ A generic method that lists all available option and takes in user input to retu
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
-- Spring Boot integration
+- Cleaner DTOs and services - original program was not designed with Spring Boot in mind. 
+- Less reliance on Jackson auto deserialization
+- Save orders to a MySQL database
 - Use Enums instead of static lists for options
 - More JUnit tests
 
